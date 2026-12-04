@@ -326,6 +326,27 @@
   .cp-action-bar { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); } // less dead space on short screens
 }
 
+// Question screen on short phones (375x560 and up, with or without the cookie banner): the
+// FAKE / FACT bar is sticky (see .cp-action-bar), and everything above it is compacted so the
+// whole question fits without scrolling on typical facts. Long facts scroll UNDER the bar.
+@media (max-height: 700px) {
+  .cp-action-bar--answer .cp-btn--huge { min-height: 88px; font-size: 1.75rem; }
+  .cp-game:has(.cp-action-bar--answer) {
+    gap: 10px;
+    .cp-sticker { width: 96px; height: 96px; }
+    .cp-cat-step { margin-bottom: 6px; }
+  }
+}
+@media (max-height: 600px) {
+  .cp-action-bar--answer .cp-btn--huge { min-height: 76px; font-size: 1.6rem; }
+  .cp-game:has(.cp-action-bar--answer) {
+    gap: 8px;
+    .cp-sticker { width: 72px; height: 72px; }
+    .cp-mascot { width: 48px; height: 48px; }
+    .cp-bubble__text { font-size: clamp(1.05rem, 4.9vw, 1.3rem); }
+  }
+}
+
 .cp-row { display: flex; gap: 12px; }
 .cp-row > * { flex: 1; }
 

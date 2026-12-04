@@ -27,3 +27,7 @@ export function setConsent(value: Consent) {
 }
 
 export const OPEN_BANNER_EVENT = 'sa-open-cookie-banner'
+
+// Fired by the /game screen: { results: true } when the results screen is showing,
+// { results: false } while a game is being played. The banner stays hidden on /game until results.
+export const GAME_SCREEN_EVENT = 'sa-game-screen'

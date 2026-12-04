@@ -14,6 +14,7 @@ import { type Fact, playStreak, fetchStreak, logInteractions, submitGameResult, 
 import { decryptAnswer } from '../utils/decryption'
 import { bestStreak } from '../utils/tiers'
 import { countCampaignEvent } from '../utils/campaign'
+import { GAME_SCREEN_EVENT } from '../utils/consent'
 import { addSkipIds, incrementPoolId, getSessionToken, getSoundEnabled, setSoundEnabled } from '../utils/localStorage'
 import { playCorrect, playWrong, warmAudio } from '../utils/sounds'
 import '../styles/comic.scss'
@@ -210,6 +211,11 @@ function GamePage({ facts, category, source = 'direct', beat = null, onBack, onC
     if (showResultsDialog) countCampaignEvent('results_shown')
   }, [showResultsDialog])
 
+  // Tell the cookie banner whether the results screen is up (it stays hidden while playing)
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(GAME_SCREEN_EVENT, { detail: { results: showResultsDialog } }))
+  }, [showResultsDialog])
+
   // Pass modal after the summary if a daily streak broke
   useEffect(() => {
     if (showResultsDialog && streakBroken && passAvailable) {
@@ -296,9 +302,12 @@ function GamePage({ facts, category, source = 'direct', beat = null, onBack, onC
 
             <div className="cp-spacer" />
 
-            <div className="cp-row" style={{ pointerEvents: inputLocked ? 'none' : undefined }}>
-              <Button variant="white" size="huge" sub="nice try" onClick={() => handleAnswer(false)}>FAKE</Button>
-              <Button variant="yellow" size="huge" sub="for real" onClick={() => handleAnswer(true)}>FACT</Button>
+            {/* Sticky: FAKE / FACT are always fully on screen, above the cookie banner if it is open */}
+            <div className="cp-action-bar cp-action-bar--answer">
+              <div className="cp-row" style={{ pointerEvents: inputLocked ? 'none' : undefined }}>
+                <Button variant="white" size="huge" sub="nice try" onClick={() => handleAnswer(false)}>FAKE</Button>
+                <Button variant="yellow" size="huge" sub="for real" onClick={() => handleAnswer(true)}>FACT</Button>
+              </div>
             </div>
           </>
         ) : (
