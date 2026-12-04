@@ -72,6 +72,12 @@
     margin-bottom: 32px;
   }
 
+  &__context {
+    margin-bottom: 32px;
+    h2 { font-size: 1.05rem; font-weight: 700; color: var(--color-text); margin-bottom: 10px; }
+    p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.7; margin: 0 0 12px; }
+  }
+
   &__share {
     display: flex;
     align-items: center;

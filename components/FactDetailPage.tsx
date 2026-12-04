@@ -122,6 +122,16 @@ export default function FactDetailPage({
         <div className="fact-detail__explanation">{fact.explanation}</div>
       )}
 
+      {/* Background (long-form context, SEO) */}
+      {fact.seoContext && (
+        <section className="fact-detail__context">
+          <h2>The story behind it</h2>
+          {fact.seoContext.split(/\n\n+/).map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </section>
+      )}
+
       {/* Play CTA */}
       <button className="fact-detail__cta" onClick={() => navigate('/')}>
         Play SmartAss Facts 🎯

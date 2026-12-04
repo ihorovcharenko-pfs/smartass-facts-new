@@ -515,6 +515,7 @@ export interface FactDetail {
   saFact: string
   answer: string
   explanation: string | null
+  seoContext?: string | null
 }
 
 export interface RelatedFact {
