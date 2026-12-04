@@ -2,13 +2,13 @@
 // pages). Fetches the fact AND decrypts its answer on the server, so the full
 // statement + verdict are in the initial HTML.
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
 import FactJsonLd from '@/components/FactJsonLd'
 import FactDetailPage from '@/components/FactDetailPage'
 import { getFactByIdServer } from '@/services/serverData'
 import { decryptAnswer } from '@/utils/decryption'
-import { getDisplayName } from '@/utils/categoryNames'
+import { getDisplayName, buildFactSlug } from '@/utils/categoryNames'
 
 type Params = { params: Promise<{ category: string; slug: string }> }
 
@@ -35,6 +35,13 @@ export default async function Page({ params }: Params) {
   const data = await getFactByIdServer(id)
 
   if (!data) notFound()
+
+  // Legacy links used a placeholder "<id>-untitled" slug. Those pages are real,
+  // so send them (and Google) to the proper slug instead of blocking them.
+  if (slug.endsWith('-untitled')) {
+    const real = buildFactSlug(id, data.fact.saFact)
+    if (real !== slug) permanentRedirect(`/facts/${category}/${real}/`)
+  }
 
   let initialIsReal: boolean | null = null
   try {

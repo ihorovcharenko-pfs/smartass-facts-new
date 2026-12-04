@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/auth/', '/admin/', '/login', '/signup', '/dashboard', '/profile', '/cdn-cgi/', '/app/', '/*-untitled/'],
+      disallow: ['/api/', '/auth/', '/admin/', '/login', '/signup', '/dashboard', '/profile', '/cdn-cgi/', '/app/'],
     },
     sitemap: 'https://smartassfacts.com/sitemap.xml',
     host: 'https://smartassfacts.com',

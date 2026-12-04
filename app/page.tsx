@@ -27,7 +27,7 @@ export default async function HomePage() {
       'A 30-second walkthrough: pick a category, choose Fake or Fact, see the answer and the story behind it, then challenge a friend in Party Mode. Free, no sign-up.',
     thumbnailUrl: 'https://smartassfacts.com/media/howitworks_poster.jpg',
     contentUrl: 'https://smartassfacts.com/media/howitworks_1080p.mp4',
-    uploadDate: '2026-11-09',
+    uploadDate: '2026-11-09T00:00:00+00:00',
     duration: 'PT30S',
   }
 
