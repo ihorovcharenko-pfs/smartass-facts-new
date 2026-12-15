@@ -229,7 +229,7 @@ export default function AboutUs() {
         <div className="cta-box reveal">
           <h2>Ready to start?</h2>
           <p>
-            10,000+ players already guessing their way through the weirdest facts on the internet.
+            Pick a category and see how many fakes you can spot. No sign-up needed.
           </p>
           <button type="button" className="pill-btn" onClick={onStartGame}>
             <span className="play-dot" />

@@ -14,7 +14,7 @@ export default function FactJsonLd({ url, statement, explanation, isReal }: Prop
   const verdict = isReal ? 'True' : 'Fake'
   const answer =
     `${verdict}. ` +
-    (isReal ? 'This is a verified fact. ' : 'This claim is fake. ') +
+    (isReal ? 'This is a true fact. ' : 'This claim is fake. ') +
     (explanation ? explanation : '')
 
   const jsonLd = {

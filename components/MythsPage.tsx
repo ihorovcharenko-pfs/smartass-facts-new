@@ -94,7 +94,7 @@ export default function MythsPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   useEffect(() => {
-    document.title = 'Myths Debunked — 61 Popular Myths That Are Completely False | SmartAss Facts'
+    document.title = `Myths Debunked — ${MYTHS.length} Popular Myths That Are Completely False | SmartAss Facts`
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (canonical) canonical.href = 'https://smartassfacts.com/facts/myths/'
     document.documentElement.setAttribute('data-prerender-ready', 'true')
@@ -120,7 +120,7 @@ export default function MythsPage() {
             exact origin of the wrong belief.
           </p>
           <div className="myths-stats">
-            <div className="myths-stat"><span className="myths-stat__num">61</span><span className="myths-stat__label">Myths Debunked</span></div>
+            <div className="myths-stat"><span className="myths-stat__num">{MYTHS.length}</span><span className="myths-stat__label">Myths Debunked</span></div>
             <div className="myths-stat"><span className="myths-stat__num">100%</span><span className="myths-stat__label">Primary Sources</span></div>
             <div className="myths-stat"><span className="myths-stat__num">130</span><span className="myths-stat__label">Citations</span></div>
           </div>

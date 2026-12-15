@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import '../styles/EducatorsPage.scss'
+import { FACT_COUNT_LABEL, CATEGORY_COUNT } from '../utils/siteStats'
 
 const CHEVRON_SVG = (
   <svg viewBox="0 0 24 24" style={{ width: 18, height: 18 }}>
@@ -13,7 +14,7 @@ const CHEVRON_SVG = (
 const FAQ_ITEMS = [
   {
     q: 'Is Smartass Facts free for educators?',
-    a: 'Yes — completely free. No subscription, no sign-up required to play. Teachers can use every game mode and all 30+ categories at zero cost. An optional account unlocks streaks and XP history for students who want it.',
+    a: 'Yes — completely free. No subscription, no sign-up required to play. Teachers can use every game mode and all ' + CATEGORY_COUNT + ' categories at zero cost. An optional account unlocks streaks and XP history for students who want it.',
   },
   {
     q: 'What age group is it suitable for?',
@@ -57,7 +58,7 @@ const USE_CASES = [
   {
     icon: '🌍',
     title: 'Cross-curricular connections',
-    desc: '30+ categories spanning science, history, geography, psychology, economics, and more. One game, multiple subjects. Run it in any classroom.',
+    desc: CATEGORY_COUNT + ' categories spanning science, history, geography, psychology, economics, and more. One game, multiple subjects. Run it in any classroom.',
   },
   {
     icon: '⏱️',
@@ -125,7 +126,7 @@ export default function EducatorsPage() {
           <div className="edu-hero__badge reveal">🎓 For Educators</div>
           <h1 className="edu-hero__h1 reveal">Turn any lesson into a&nbsp;game.</h1>
           <p className="edu-hero__sub reveal d1">
-            Smartass Facts is free for classrooms. No sign-up required. 30+ curriculum-adjacent
+            Smartass Facts is free for classrooms. No sign-up required. {CATEGORY_COUNT} curriculum-adjacent
             categories, every answer labeled True or Fake, instant explanations for every question.
           </p>
           <div className="edu-hero__actions reveal d2">
@@ -145,12 +146,12 @@ export default function EducatorsPage() {
               <span className="edu-stat__label">Forever</span>
             </div>
             <div className="edu-stat">
-              <span className="edu-stat__num">30+</span>
+              <span className="edu-stat__num">{CATEGORY_COUNT}</span>
               <span className="edu-stat__label">Categories</span>
             </div>
             <div className="edu-stat">
-              <span className="edu-stat__num">5,000+</span>
-              <span className="edu-stat__label">Verified Facts</span>
+              <span className="edu-stat__num">{FACT_COUNT_LABEL}</span>
+              <span className="edu-stat__label">Facts</span>
             </div>
             <div className="edu-stat">
               <span className="edu-stat__num">0</span>

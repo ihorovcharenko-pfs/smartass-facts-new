@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { PRIVACY_PATH, HOW_PATH } from './paths'
 import '../styles/FAQ.scss'
+import { CATEGORY_COUNT } from '../utils/siteStats'
 
 const CHEVRON_SVG = (
   <svg viewBox="0 0 24 24">
@@ -73,7 +74,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'How many categories are there?',
-        a: "Right now there are 30+ categories, each with its own name and editorial tone — things like Culture Shock Therapy, Nerds Gone Wild, Past Drama, Fit Happens, Edible Evidence, and Planet Weird. New categories drop every month. We'll never just call something \"History\" when we can call it something that actually makes you want to play.",
+        a: "Right now there are " + CATEGORY_COUNT + " categories, each with its own name and editorial tone — things like Culture Shock Therapy, Nerds Gone Wild, Past Drama, Fit Happens, Edible Evidence, and Planet Weird. New categories drop every month. We'll never just call something \"History\" when we can call it something that actually makes you want to play.",
       },
       {
         q: 'I think a fact is wrong. What do I do?',
@@ -281,7 +282,7 @@ export default function FAQ() {
         <div className="cta-box reveal">
           <h2>Enough reading. Time to play.</h2>
           <p>
-            10,000+ players already guessing their way through the weirdest facts on the internet.
+            Pick a category and see how many fakes you can spot. No sign-up needed.
           </p>
           <button type="button" className="pill-btn" onClick={onStartGame}>
             <span className="play-dot" />

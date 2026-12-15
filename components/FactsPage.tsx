@@ -2,20 +2,21 @@
 
 import { useApp } from '../context/AppContext'
 import '../styles/FactsPage.scss'
+import { FACT_COUNT_LABEL, CATEGORY_COUNT, MYTH_COUNT, COMPARISON_COUNT } from '../utils/siteStats'
 
 const SECTIONS = [
   {
     emoji: '🔬',
     title: 'Myths Debunked',
-    desc: '51 myths with full explanations and primary-source citations. Alcohol kills brain cells? Nope.',
-    meta: '51 myths',
+    desc: MYTH_COUNT + ' myths with full explanations and primary-source citations. Alcohol kills brain cells? Nope.',
+    meta: MYTH_COUNT + ' myths',
     path: '/myths',
   },
   {
     emoji: '🎲',
     title: 'Random Fact Generator',
-    desc: 'Shuffle through thousands of verified facts by category. Great for trivia prep.',
-    meta: '38 categories',
+    desc: 'Shuffle through thousands of facts by category, each labelled True or Fake. Great for trivia prep.',
+    meta: CATEGORY_COUNT + ' categories',
     path: '/random',
   },
   {
@@ -81,15 +82,15 @@ export default function FactsPage() {
             Facts worth <em>knowing</em>.<br />Myths worth <em>killing</em>.
           </h1>
           <p className="facts-hero__sub">
-            5,000+ verified facts across 38 categories — all sourced to peer-reviewed research,
-            government datasets, or primary-source publications. No clickbait. No vague hedging.
+            {FACT_COUNT_LABEL} facts across {CATEGORY_COUNT} categories, each labelled True or Fake, with an explanation.
+            No clickbait. No vague hedging.
           </p>
 
           <div className="facts-stats">
-            <div className="facts-stat"><span className="facts-stat__num">5,000+</span><span className="facts-stat__label">Verified facts</span></div>
-            <div className="facts-stat"><span className="facts-stat__num">51</span><span className="facts-stat__label">Myths debunked</span></div>
-            <div className="facts-stat"><span className="facts-stat__num">50</span><span className="facts-stat__label">Concept comparisons</span></div>
-            <div className="facts-stat"><span className="facts-stat__num">38</span><span className="facts-stat__label">Categories</span></div>
+            <div className="facts-stat"><span className="facts-stat__num">{FACT_COUNT_LABEL}</span><span className="facts-stat__label">Facts</span></div>
+            <div className="facts-stat"><span className="facts-stat__num">{MYTH_COUNT}</span><span className="facts-stat__label">Myths debunked</span></div>
+            <div className="facts-stat"><span className="facts-stat__num">{COMPARISON_COUNT}</span><span className="facts-stat__label">Concept comparisons</span></div>
+            <div className="facts-stat"><span className="facts-stat__num">{CATEGORY_COUNT}</span><span className="facts-stat__label">Categories</span></div>
           </div>
         </div>
       </div>

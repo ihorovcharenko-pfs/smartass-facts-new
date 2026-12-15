@@ -9,6 +9,7 @@ import FactDetailPage from '@/components/FactDetailPage'
 import { getFactByIdServer } from '@/services/serverData'
 import { decryptAnswer } from '@/utils/decryption'
 import { getDisplayName, buildFactSlug } from '@/utils/categoryNames'
+import { buildFactTitle } from '@/utils/factTitle'
 
 type Params = { params: Promise<{ category: string; slug: string }> }
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const data = await getFactByIdServer(id)
   if (!data) return { title: 'Fact not found | SmartAss Facts' }
   return {
-    title: `${data.fact.saFact} | SmartAss Facts`,
+    title: buildFactTitle(data.fact.saFact),
     description: data.fact.explanation?.slice(0, 155) || undefined,
     alternates: { canonical: `https://smartassfacts.com/facts/${category}/${slug}/` },
   }

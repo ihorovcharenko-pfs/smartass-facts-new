@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext'
 import { fetchFactsForClient, type Fact } from '../services/clientService'
 import { CATEGORY_DISPLAY } from '../utils/categoryNames'
 import '../styles/RandomFactsPage.scss'
+import { FACT_COUNT_LABEL, CATEGORY_COUNT } from '../utils/siteStats'
 
 // slug = key into CATEGORY_DISPLAY → the saCategory value the API filters on
 const CATEGORIES = [
@@ -50,7 +51,7 @@ type Category = (typeof CATEGORIES)[number]
 const FAQ_ITEMS = [
   {
     q: 'How does the SmartAss Facts random generator work?',
-    a: 'Click "Next Random Fact" and the generator instantly picks one from over 5,687 verified facts across Science, History, Animals, Food, Technology, and more. Every fact is labeled ✓ TRUE or ✗ FAKE so you always know what\'s real.',
+    a: 'Click "Next Random Fact" and the generator instantly picks one from over ' + FACT_COUNT_LABEL.replace('+', '') + ' facts across Science, History, Animals, Food, Technology, and more. Every fact is labeled ✓ TRUE or ✗ FAKE so you always know what\'s real.',
   },
   {
     q: 'Are the random facts on SmartAss Facts accurate?',
@@ -62,7 +63,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How many random facts are available?',
-    a: 'SmartAss Facts has over 5,687 verified facts across 38 categories. The generator picks a different fact every time.',
+    a: 'SmartAss Facts has over ' + FACT_COUNT_LABEL.replace('+', '') + ' facts across ' + CATEGORY_COUNT + ' categories. The generator picks a different fact every time.',
   },
   {
     q: 'What makes SmartAss Facts different from other fact sites?',
@@ -80,7 +81,7 @@ export default function RandomFactsPage() {
   const { navigate, onPlayClick } = useApp()
 
   useEffect(() => {
-    document.title = 'Random Facts Generator — 5,000+ Verified Facts | SmartAss Facts'
+    document.title = 'Random Facts Generator — ' + FACT_COUNT_LABEL + ' Facts | SmartAss Facts'
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (canonical) canonical.href = 'https://smartassfacts.com/random/'
     // Signal prerender service: static content is ready. The fact generator
@@ -158,13 +159,13 @@ export default function RandomFactsPage() {
           <div className="random-hero__icon">🎲</div>
           <h1 className="random-hero__h1">Random Facts Generator</h1>
           <p className="random-hero__sub">
-            Hit the button and get a random surprising fact from our collection of 5,687+ verified facts.
+            Hit the button and get a random surprising fact from our collection of {FACT_COUNT_LABEL} facts, each labelled True or Fake, with an explanation.
             Every fact is labeled <strong>✓ TRUE</strong> or <strong>✗ FAKE</strong> — so you always know what's real.
           </p>
 
           <div className="random-stats">
-            <div className="random-stat"><span className="random-stat__num">5,687+</span><span className="random-stat__label">Verified Facts</span></div>
-            <div className="random-stat"><span className="random-stat__num">35</span><span className="random-stat__label">Categories</span></div>
+            <div className="random-stat"><span className="random-stat__num">{FACT_COUNT_LABEL}</span><span className="random-stat__label">Facts</span></div>
+            <div className="random-stat"><span className="random-stat__num">{CATEGORY_COUNT}</span><span className="random-stat__label">Categories</span></div>
             <div className="random-stat"><span className="random-stat__num">100%</span><span className="random-stat__label">Labeled True / Fake</span></div>
           </div>
         </div>

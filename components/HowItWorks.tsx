@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { PRIVACY_PATH } from './paths'
 import '../styles/HowItWorks.scss'
+import { CATEGORY_COUNT } from '../utils/siteStats'
 
 // ── Shared FAQ data ────────────────────────────────────────────────────────────
 const CHEVRON_SVG = (
@@ -94,7 +95,7 @@ export default function HowItWorks() {
           <div className="step reveal d1">
             <div className="step-num">1</div>
             <p>
-              <strong>Pick your mood, pick your category.</strong> Choose from 30+ mood-based
+              <strong>Pick your mood, pick your category.</strong> Choose from {CATEGORY_COUNT} mood-based
               categories — like Culture Shock Therapy instead of &quot;Art&quot;, or Nerds Gone
               Wild instead of &quot;Science&quot;. Each one has its own personality and voice.
             </p>
@@ -173,7 +174,7 @@ export default function HowItWorks() {
       </section>
 
       <section className="categories-section">
-        <h2 className="sec-title reveal">30+ categories. Zero boring names.</h2>
+        <h2 className="sec-title reveal">{CATEGORY_COUNT} categories. Zero boring names.</h2>
         <p className="sec-sub reveal d1">
           We renamed every topic to give it a personality. Here&apos;s a taste — new categories
           drop every month.
@@ -265,7 +266,7 @@ export default function HowItWorks() {
         <div className="cta-box reveal">
           <h2>Ready to start?</h2>
           <p>
-            10,000+ players already guessing their way through the weirdest facts on the internet.
+            Pick a category and see how many fakes you can spot. No sign-up needed.
           </p>
           <button type="button" className="pill-btn" onClick={onStartGame}>
             <span className="play-dot" />
