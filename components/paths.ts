@@ -13,3 +13,7 @@ export const FACTS_PATH = '/facts'
 export const RANDOM_PATH = '/random'
 export const VS_PATH = '/vs'
 export const EDUCATORS_PATH = '/educators'
+
+// Canonical internal URLs end in a slash (trailingSlash: true). Use this for every href so crawlers
+// and visitors land on the page directly instead of via a 308 redirect.
+export const withSlash = (p: string) => (p === '/' || p.endsWith('/') || p.includes('?') || p.includes('#') ? p : p + '/')

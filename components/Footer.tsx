@@ -6,10 +6,7 @@ import tiktokIcon from '../assets/tt.svg'
 import youtubeIcon from '../assets/yt.svg'
 import MailchimpForm from './MailchimpForm'
 import { useApp } from '../context/AppContext'
-import {
-  PRIVACY_PATH, TERMS_PATH, COOKIE_PATH, ABOUT_PATH,
-  HOW_PATH, RANDOM_PATH, FACTS_PATH, MYTHS_PATH, VS_PATH, EDUCATORS_PATH,
-} from './paths'
+import { PRIVACY_PATH, TERMS_PATH, COOKIE_PATH, ABOUT_PATH, HOW_PATH, RANDOM_PATH, FACTS_PATH, MYTHS_PATH, VS_PATH, EDUCATORS_PATH, withSlash } from './paths'
 
 import { OPEN_BANNER_EVENT } from '../utils/consent'
 import '../styles/Footer.scss'
@@ -18,7 +15,7 @@ function Footer() {
   const { navigate } = useApp()
 
   const navLink = (path: string, label: string) => (
-    <a href={path} className="footer__link" onClick={e => { e.preventDefault(); navigate(path) }}>{label}</a>
+    <a href={withSlash(path)} className="footer__link" onClick={e => { e.preventDefault(); navigate(path) }}>{label}</a>
   )
 
   return (
@@ -86,11 +83,11 @@ function Footer() {
           </div>
 
           <div className="footer__legal">
-            <a href={COOKIE_PATH} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(COOKIE_PATH) }}>Cookie Policy</a>
+            <a href={withSlash(COOKIE_PATH)} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(COOKIE_PATH) }}>Cookie Policy</a>
             <span className="footer__legal-sep">·</span>
-            <a href={TERMS_PATH} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(TERMS_PATH) }}>Terms of Service</a>
+            <a href={withSlash(TERMS_PATH)} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(TERMS_PATH) }}>Terms of Service</a>
             <span className="footer__legal-sep">·</span>
-            <a href={PRIVACY_PATH} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(PRIVACY_PATH) }}>Privacy Policy</a>
+            <a href={withSlash(PRIVACY_PATH)} className="footer__legal-link" onClick={e => { e.preventDefault(); navigate(PRIVACY_PATH) }}>Privacy Policy</a>
             <span className="footer__legal-sep">·</span>
             <a href="#cookie-settings" className="footer__legal-link" onClick={e => { e.preventDefault(); window.dispatchEvent(new Event(OPEN_BANNER_EVENT)) }}>Cookie settings</a>
           </div>

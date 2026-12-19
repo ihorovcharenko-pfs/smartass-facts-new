@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
-import { PRIVACY_PATH, HOW_PATH } from './paths'
+import { PRIVACY_PATH, HOW_PATH, withSlash } from './paths'
 import '../styles/FAQ.scss'
 import { CATEGORY_COUNT } from '../utils/siteStats'
 
@@ -101,7 +101,7 @@ const FAQ_GROUPS: FaqGroup[] = [
             nothing identifying. If you create an account, we store your email, your game history,
             and your XP. We don&apos;t sell your data to anyone. Full details are in our{' '}
             <a
-              href={PRIVACY_PATH}
+              href={withSlash(PRIVACY_PATH)}
               onClick={(e) => {
                 e.preventDefault()
                 navigate(PRIVACY_PATH)
@@ -260,7 +260,7 @@ export default function FAQ() {
               Browse our full How It Works page for a deeper dive into gameplay, streaks, categories,
               and everything else Smartass has to offer.
             </p>
-            <a href={HOW_PATH} className="pill-btn-outline" onClick={handleHowItWorksClick}>
+            <a href={withSlash(HOW_PATH)} className="pill-btn-outline" onClick={handleHowItWorksClick}>
               Read How It Works →
             </a>
           </div>

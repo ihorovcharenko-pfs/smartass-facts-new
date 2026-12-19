@@ -165,7 +165,7 @@ export default function TermsOfService() {
             <p>
               By creating an account, accessing, or using any part of the Service, you confirm that you have
               read, understood, and agree to be bound by these Terms and our{' '}
-              <a href="/privacy">Privacy Policy</a>. If you do not agree, you must not use the Service.
+              <a href="/privacy/">Privacy Policy</a>. If you do not agree, you must not use the Service.
             </p>
             <div className="callout callout-amber">
               <div className="callout-icon">⚡</div>
@@ -179,7 +179,7 @@ export default function TermsOfService() {
             </div>
             <p>
               These Terms were last updated on <strong>May 1, 2025</strong>. The most current version is
-              always available at <a href="/terms">smartassfacts.com/terms</a>.
+              always available at <a href="/terms/">smartassfacts.com/terms</a>.
             </p>
           </section>
 
@@ -594,7 +594,7 @@ export default function TermsOfService() {
               </div>
               <div className="contact-card-actions">
                 <a href="mailto:legal@smartassfacts.com" className="btn-white">📩 legal@smartassfacts.com</a>
-                <a href="/privacy" className="btn-ghost-white">Privacy Policy →</a>
+                <a href="/privacy/" className="btn-ghost-white">Privacy Policy →</a>
               </div>
             </div>
           </section>

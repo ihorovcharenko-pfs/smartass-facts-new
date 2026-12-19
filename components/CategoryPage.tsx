@@ -7,6 +7,7 @@ import type { CategoryPageFact, CategoryPageResponse } from '../services/clientS
 import { getDisplayName, buildFactSlug } from '../utils/categoryNames'
 import { getCategoryCopy } from '../utils/categoryCopy'
 import '../styles/CategoryPage.scss'
+import { withSlash } from './paths'
 
 export default function CategoryPage({
   categorySlug,
@@ -57,7 +58,7 @@ export default function CategoryPage({
       <div className="cat-page">
         <div className="cat-page__empty">
           <p>No facts found for this category.</p>
-          <a href="/facts" className="cat-page__back-link" onClick={e => { e.preventDefault(); navigate('/facts') }}>
+          <a href="/facts/" className="cat-page__back-link" onClick={e => { e.preventDefault(); navigate('/facts') }}>
             ← Browse all facts
           </a>
         </div>
@@ -68,7 +69,7 @@ export default function CategoryPage({
   return (
     <div className="cat-page">
       <nav className="cat-page__breadcrumb" aria-label="breadcrumb">
-        <a href="/facts" onClick={e => { e.preventDefault(); navigate('/facts') }}>All Facts</a>
+        <a href="/facts/" onClick={e => { e.preventDefault(); navigate('/facts') }}>All Facts</a>
         <span className="cat-page__sep">›</span>
         <span>{copy?.plain ?? displayName}</span>
       </nav>
@@ -91,7 +92,7 @@ export default function CategoryPage({
           return (
             <a
               key={fact.id}
-              href={factPath}
+              href={withSlash(factPath)}
               className="cat-page__fact"
               onClick={e => { e.preventDefault(); navigate(factPath) }}
             >
@@ -128,7 +129,7 @@ export default function CategoryPage({
         <button className="cat-page__play-btn" onClick={() => onPlayClick(displayName)}>
           🎮 Play SmartAss Facts
         </button>
-        <a href="/facts" className="cat-page__all-link" onClick={e => { e.preventDefault(); navigate('/facts') }}>
+        <a href="/facts/" className="cat-page__all-link" onClick={e => { e.preventDefault(); navigate('/facts') }}>
           Browse all categories →
         </a>
       </div>

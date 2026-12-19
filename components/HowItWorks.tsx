@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
-import { PRIVACY_PATH } from './paths'
+import { PRIVACY_PATH, withSlash } from './paths'
 import '../styles/HowItWorks.scss'
 import { CATEGORY_COUNT } from '../utils/siteStats'
 
@@ -253,7 +253,7 @@ export default function HowItWorks() {
                 <div className="how-it-works__faq-a">
                   <p>{item.a}</p>
                   {item.q.includes('data') && (
-                    <p>See our <a href={PRIVACY_PATH} onClick={e => { e.preventDefault(); navigate(PRIVACY_PATH) }}>Privacy Policy</a> for full details.</p>
+                    <p>See our <a href={withSlash(PRIVACY_PATH)} onClick={e => { e.preventDefault(); navigate(PRIVACY_PATH) }}>Privacy Policy</a> for full details.</p>
                   )}
                 </div>
               )}

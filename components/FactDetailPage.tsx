@@ -6,6 +6,7 @@ import { decryptAnswer } from '../utils/decryption'
 import { useApp } from '../context/AppContext'
 import { getDisplayName, buildRelatedSlug } from '../utils/categoryNames'
 import '../styles/FactDetailPage.scss'
+import { withSlash } from './paths'
 
 interface Props {
   categorySlug: string
@@ -90,9 +91,9 @@ export default function FactDetailPage({
     <div className="fact-detail">
       {/* Breadcrumb */}
       <nav className="fact-detail__breadcrumb" aria-label="breadcrumb">
-        <a href="/facts" onClick={e => { e.preventDefault(); navigate('/facts') }}>All Facts</a>
+        <a href="/facts/" onClick={e => { e.preventDefault(); navigate('/facts') }}>All Facts</a>
         <span className="fact-detail__breadcrumb-sep">›</span>
-        <a href={categoryUrl} onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>{displayCategoryName}</a>
+        <a href={withSlash(categoryUrl)} onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>{displayCategoryName}</a>
         <span className="fact-detail__breadcrumb-sep">›</span>
         <span>{fact.saFact.slice(0, 60)}{fact.saFact.length > 60 ? '…' : ''}</span>
       </nav>
@@ -146,7 +147,7 @@ export default function FactDetailPage({
             return (
               <a
                 key={r.id}
-                href={slug}
+                href={withSlash(slug)}
                 className="fact-detail__related-link"
                 onClick={e => { e.preventDefault(); navigate(slug) }}
               >
@@ -154,7 +155,7 @@ export default function FactDetailPage({
               </a>
             )
           })}
-          <a href={categoryUrl} className="fact-detail__see-all" onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>
+          <a href={withSlash(categoryUrl)} className="fact-detail__see-all" onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>
             See all {displayCategoryName} facts →
           </a>
         </section>
@@ -164,10 +165,10 @@ export default function FactDetailPage({
       <section className="fact-detail__explore" aria-label="Explore more">
         <h3>Explore more</h3>
         <div className="fact-detail__pills">
-          <a href={categoryUrl} className="fact-detail__pill" onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>
+          <a href={withSlash(categoryUrl)} className="fact-detail__pill" onClick={e => { e.preventDefault(); navigate(categoryUrl) }}>
             📂 All {displayCategoryName} Facts
           </a>
-          <a href="/facts" className="fact-detail__pill" onClick={e => { e.preventDefault(); navigate('/facts') }}>
+          <a href="/facts/" className="fact-detail__pill" onClick={e => { e.preventDefault(); navigate('/facts') }}>
             🔍 All Facts
           </a>
         </div>

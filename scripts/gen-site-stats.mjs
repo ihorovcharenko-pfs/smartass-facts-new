@@ -1,7 +1,7 @@
 // Counts the numbers quoted in page copy (facts, categories, myths, comparisons) from the
 // committed content lists, and writes utils/siteStats.ts. Runs automatically before every
 // build (see "prebuild" in package.json), so no page copy ever carries a hand-typed count.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const read = rel => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8'))
@@ -30,3 +30,14 @@ export const COMPARISON_COUNT = ${comparisonCount}
 `
 writeFileSync(fileURLToPath(new URL('../utils/siteStats.ts', import.meta.url)), out)
 console.log(out)
+
+// Static pages that carry <meta name="robots" content="noindex"> must not be listed in the sitemap
+// (Google reports "Excluded by noindex tag" for every one). Detected from the HTML itself, so
+// flipping a page to index/noindex needs no second edit.
+const noindex = statics.filter(p => {
+  if (p.endsWith('.html')) return false
+  const f = fileURLToPath(new URL(`../public${p}index.html`, import.meta.url))
+  return existsSync(f) && /<meta[^>]+name=["']robots["'][^>]*noindex/i.test(readFileSync(f, 'utf8'))
+})
+writeFileSync(fileURLToPath(new URL('../app/noindex-paths.json', import.meta.url)), JSON.stringify(noindex, null, 1) + '\n')
+console.log('noindex static pages kept out of the sitemap:', noindex.length)

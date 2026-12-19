@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import logo from '../assets/smartass-logo.png'
 import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
-import { LEADERBOARD_PATH, ROOM_PATH } from './paths'
+import { LEADERBOARD_PATH, ROOM_PATH, withSlash } from './paths'
 import searchIcon from '../assets/search.svg'
 import '../styles/Header.scss'
 
@@ -21,8 +21,8 @@ function Header() {
 
   const navLinks = (
     <>
-      <a href={LEADERBOARD_PATH} className="header__nav-link" onClick={e => { e.preventDefault(); navigate(LEADERBOARD_PATH); setMenuOpen(false) }}>Leaderboard</a>
-      <a href={ROOM_PATH} className="header__nav-link" onClick={e => { e.preventDefault(); navigate(ROOM_PATH); setMenuOpen(false) }}>Party Mode</a>
+      <a href={withSlash(LEADERBOARD_PATH)} className="header__nav-link" onClick={e => { e.preventDefault(); navigate(LEADERBOARD_PATH); setMenuOpen(false) }}>Leaderboard</a>
+      <a href={withSlash(ROOM_PATH)} className="header__nav-link" onClick={e => { e.preventDefault(); navigate(ROOM_PATH); setMenuOpen(false) }}>Party Mode</a>
       {user ? (
         <div className="header__user">
           <span className="header__username">👤 {user.username}</span>

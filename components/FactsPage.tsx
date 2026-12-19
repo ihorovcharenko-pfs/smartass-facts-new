@@ -140,7 +140,7 @@ export default function FactsPage() {
               <a
                 key={i}
                 className="facts-cat-chip"
-                href={`/facts/${c.slug}`}
+                href={`/facts/${c.slug}/`}
                 onClick={e => { e.preventDefault(); navigate(`/facts/${c.slug}`) }}
               >
                 <span>{c.emoji}</span>

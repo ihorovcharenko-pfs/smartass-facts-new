@@ -8,15 +8,21 @@ import FactJsonLd from '@/components/FactJsonLd'
 import FactDetailPage from '@/components/FactDetailPage'
 import { getFactByIdServer } from '@/services/serverData'
 import { decryptAnswer } from '@/utils/decryption'
-import { getDisplayName, buildFactSlug } from '@/utils/categoryNames'
+import { getDisplayName, buildFactSlug, categoryToSlug } from '@/utils/categoryNames'
 import { buildFactTitle } from '@/utils/factTitle'
 
 type Params = { params: Promise<{ category: string; slug: string }> }
 
 const parseId = (slug: string) => parseInt(slug.split('-')[0], 10)
 
+// The one true URL of a fact: category and slug come from the fact itself, never from the
+// request. Anything else (truncated slugs, "famous people", old wording) redirects here, so a fact
+// has exactly one URL instead of dozens of duplicates.
+const canonicalPathFor = (fact: { id: number; category: string; saFact: string }) =>
+  `/facts/${categoryToSlug(fact.category)}/${buildFactSlug(fact.id, fact.saFact)}/`
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { category, slug } = await params
+  const { slug } = await params
   const id = parseId(slug)
   if (isNaN(id)) return { title: 'Fact not found | SmartAss Facts' }
   const data = await getFactByIdServer(id)
@@ -24,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: buildFactTitle(data.fact.saFact),
     description: data.fact.explanation?.slice(0, 155) || undefined,
-    alternates: { canonical: `https://smartassfacts.com/facts/${category}/${slug}/` },
+    alternates: { canonical: `https://smartassfacts.com${canonicalPathFor({ ...data.fact, id })}` },
   }
 }
 
@@ -37,12 +43,9 @@ export default async function Page({ params }: Params) {
 
   if (!data) notFound()
 
-  // Legacy links used a placeholder "<id>-untitled" slug. Those pages are real,
-  // so send them (and Google) to the proper slug instead of blocking them.
-  if (slug.endsWith('-untitled')) {
-    const real = buildFactSlug(id, data.fact.saFact)
-    if (real !== slug) permanentRedirect(`/facts/${category}/${real}/`)
-  }
+  // Wrong category, truncated or old slug, "<id>-untitled": send to the fact's one real URL.
+  const canonicalPath = canonicalPathFor({ ...data.fact, id })
+  if (`/facts/${category}/${slug}/` !== canonicalPath) permanentRedirect(canonicalPath)
 
   let initialIsReal: boolean | null = null
   try {
