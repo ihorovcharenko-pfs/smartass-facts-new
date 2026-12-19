@@ -15,6 +15,9 @@ type Params = { params: Promise<{ category: string; slug: string }> }
 
 const parseId = (slug: string) => parseInt(slug.split('-')[0], 10)
 
+// Facts removed from the quiz. Their old URLs must 404 (the cached API response for them can outlive the delete).
+const RETIRED_FACT_IDS = new Set([3801, 4452, 4808])
+
 // The one true URL of a fact: category and slug come from the fact itself, never from the
 // request. Anything else (truncated slugs, "famous people", old wording) redirects here, so a fact
 // has exactly one URL instead of dozens of duplicates.
@@ -24,7 +27,7 @@ const canonicalPathFor = (fact: { id: number; category: string; saFact: string }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const id = parseId(slug)
-  if (isNaN(id)) return { title: 'Fact not found | SmartAss Facts' }
+  if (isNaN(id) || RETIRED_FACT_IDS.has(id)) return { title: 'Fact not found | SmartAss Facts' }
   const data = await getFactByIdServer(id)
   if (!data) return { title: 'Fact not found | SmartAss Facts' }
   return {
@@ -37,7 +40,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Page({ params }: Params) {
   const { category, slug } = await params
   const id = parseId(slug)
-  if (isNaN(id)) notFound()
+  if (isNaN(id) || RETIRED_FACT_IDS.has(id)) notFound()
   // getFactByIdServer here hits the same cached/memoized fetch as generateMetadata.
   const data = await getFactByIdServer(id)
 
