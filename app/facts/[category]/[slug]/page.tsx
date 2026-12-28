@@ -24,6 +24,12 @@ const RETIRED_FACT_IDS = new Set([3801, 4452, 4808])
 const canonicalPathFor = (fact: { id: number; category: string; saFact: string }) =>
   `/facts/${categoryToSlug(fact.category)}/${buildFactSlug(fact.id, fact.saFact)}/`
 
+// Render each page once on first request, then serve the cached copy (refreshed at most hourly).
+export const revalidate = 3600
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const id = parseId(slug)

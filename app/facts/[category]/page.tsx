@@ -10,6 +10,12 @@ import { getCategoryCopy } from '@/utils/categoryCopy'
 
 type Params = { params: Promise<{ category: string }> }
 
+// Render each page once on first request, then serve the cached copy (refreshed at most hourly).
+export const revalidate = 3600
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category } = await params
   const copy = getCategoryCopy(category)

@@ -1,6 +1,6 @@
 // Server-side data fetching for SSR. Runs on the server (or at the edge on
 // Vercel), so the category grid is baked into the initial HTML — no client API
-// round-trip before first paint. Cached for 5 min (categories rarely change);
+// round-trip before first paint. Cached for 1 hour (categories rarely change);
 // Next revalidates in the background.
 import {
   API_BASE_URL,
@@ -11,7 +11,11 @@ import {
   type RelatedFact,
 } from './clientService'
 
-const REVALIDATE_SECONDS = 300
+const REVALIDATE_SECONDS = 3600
+
+// On our own server, render-time requests go straight to the API process (API_INTERNAL_URL),
+// bypassing the public per-visitor rate limit. Browsers still use API_BASE_URL.
+const SERVER_API_URL = process.env.API_INTERNAL_URL ?? API_BASE_URL
 
 // The API rate-limits bursts (429). A rate-limited or failed response must NEVER
 // be treated as "not found" — that served real 404s to crawlers and baked empty
@@ -23,7 +27,7 @@ async function apiFetch<T>(path: string): Promise<T | null> {
   for (let attempt = 0; attempt < 4; attempt++) {
     if (attempt > 0) await new Promise(r => setTimeout(r, 500 * 2 ** (attempt - 1)))
     try {
-      const res = await fetch(`${API_BASE_URL}${path}`, { next: { revalidate: REVALIDATE_SECONDS } })
+      const res = await fetch(`${SERVER_API_URL}${path}`, { next: { revalidate: REVALIDATE_SECONDS } })
       if (res.ok) return (await res.json()) as T
       if (res.status === 404) return null
       lastErr = new Error(`API ${res.status} for ${path}`)
