@@ -17,5 +17,5 @@ mv /var/www/web-new /var/www/web
 cd /var/www/web
 pm2 delete smartass-web >/dev/null 2>&1 || true
 API_INTERNAL_URL=http://127.0.0.1:3000 CAMPAIGN_API_URL=http://127.0.0.1:3000 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
-  pm2 start node_modules/next/dist/bin/next --name smartass-web --cwd /var/www/web -- start -p 3002 -H 127.0.0.1
+  pm2 start node_modules/next/dist/bin/next --name smartass-web --cwd /var/www/web -- start -p 3002   # no -H: page rewrites fail with it; the firewall keeps 3002 private
 pm2 save'
