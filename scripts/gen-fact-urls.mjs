@@ -5,7 +5,8 @@
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const API = 'https://api.smartassfacts.com/api/client/facts/by-category'
+// Run on the server with API_INTERNAL_URL=http://127.0.0.1:3000 to avoid the public rate limit.
+const API = (process.env.API_INTERNAL_URL ?? 'https://api.smartassfacts.com') + '/api/client/facts/by-category'
 const OUT = fileURLToPath(new URL('../app/fact-urls.json', import.meta.url))
 
 // All category slugs (CATEGORY_DISPLAY keys). Empty/alias slugs return 0 and are skipped.
