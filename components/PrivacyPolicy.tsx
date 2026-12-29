@@ -643,7 +643,7 @@ export default function PrivacyPolicy() {
               <div className="callout-icon">🐛</div>
               <div className="callout-body">
                 <strong>Found a security vulnerability?</strong>
-                <p>We take security reports seriously. Please email <a href="mailto:security@smartassfacts.com">security@smartassfacts.com</a> with details. We aim to acknowledge all reports within 24 hours.</p>
+                <p>We take security reports seriously. Please email <a href="mailto:gigi@smartassfacts.com">gigi@smartassfacts.com</a> with details. We aim to acknowledge all reports within 24 hours.</p>
               </div>
             </div>
           </section>

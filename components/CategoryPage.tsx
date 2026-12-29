@@ -1,8 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { useApp } from '../context/AppContext'
-import { fetchFactsByCategory } from '../services/clientService'
 import type { CategoryPageFact, CategoryPageResponse } from '../services/clientService'
 import { getDisplayName, buildFactSlug } from '../utils/categoryNames'
 import { getCategoryCopy } from '../utils/categoryCopy'
@@ -17,12 +16,13 @@ export default function CategoryPage({
   initialData?: CategoryPageResponse | null
 }) {
   const { navigate, onPlayClick } = useApp()
-  const [facts, setFacts] = useState<CategoryPageFact[]>(initialData?.facts ?? [])
-  const [total, setTotal] = useState(initialData?.total ?? 0)
-  const [pages, setPages] = useState(initialData?.pages ?? 1)
-  const [page, setPage] = useState(1)
-  const [loading, setLoading] = useState(!initialData)
-  const [notFound, setNotFound] = useState(initialData ? initialData.total === 0 : false)
+  // Everything comes from the server: each page of the list has its own address, so there is no
+  // client-side fetching or page state here.
+  const facts = initialData?.facts ?? []
+  const total = initialData?.total ?? 0
+  const pages = initialData?.pages ?? 1
+  const page = initialData?.page ?? 1
+  const pageHref = (n: number) => (n === 1 ? `/facts/${categorySlug}/` : `/facts/${categorySlug}/page/${n}/`)
 
   const displayName = getDisplayName(categorySlug)
   const copy = getCategoryCopy(categorySlug)
@@ -30,30 +30,7 @@ export default function CategoryPage({
   // name ("Offbeat Brilliance") stays visible as a tagline.
   const h1 = copy ? `${copy.plain} Facts` : displayName
 
-  useEffect(() => {
-    // Page 1 is already server-rendered (initialData). Only fetch when the user
-    // pages forward, or if we mounted without server data.
-    if (page === 1 && initialData) return
-    setLoading(true)
-    setNotFound(false)
-    fetchFactsByCategory(categorySlug, page).then(data => {
-      if (!data || data.total === 0) { setNotFound(true); setLoading(false); return }
-      setFacts(data.facts)
-      setTotal(data.total)
-      setPages(data.pages)
-      setLoading(false)
-    })
-  }, [categorySlug, page, initialData])
-
-  if (loading) {
-    return (
-      <div className="cat-page">
-        <div className="cat-page__loading"><div className="cat-page__spinner" /></div>
-      </div>
-    )
-  }
-
-  if (notFound) {
+  if (facts.length === 0) {
     return (
       <div className="cat-page">
         <div className="cat-page__empty">
@@ -106,23 +83,21 @@ export default function CategoryPage({
       </div>
 
       {pages > 1 && (
-        <div className="cat-page__pagination">
-          <button
-            className="cat-page__page-btn"
-            disabled={page <= 1}
-            onClick={() => setPage(p => Math.max(1, p - 1))}
-          >
-            ← Prev
-          </button>
-          <span className="cat-page__page-info">Page {page} of {pages}</span>
-          <button
-            className="cat-page__page-btn"
-            disabled={page >= pages}
-            onClick={() => setPage(p => Math.min(pages, p + 1))}
-          >
-            Next →
-          </button>
-        </div>
+        <nav className="cat-page__pagination" aria-label="Pages">
+          {page > 1 && (
+            <Link className="cat-page__page-btn" href={pageHref(page - 1)} prefetch={false} rel="prev">← Prev</Link>
+          )}
+          {Array.from({ length: pages }, (_, i) => i + 1).map(n =>
+            n === page ? (
+              <span key={n} className="cat-page__page-btn cat-page__page-btn--current" aria-current="page">{n}</span>
+            ) : (
+              <Link key={n} className="cat-page__page-btn" href={pageHref(n)} prefetch={false}>{n}</Link>
+            )
+          )}
+          {page < pages && (
+            <Link className="cat-page__page-btn" href={pageHref(page + 1)} prefetch={false} rel="next">Next →</Link>
+          )}
+        </nav>
       )}
 
       <div className="cat-page__cta">

@@ -159,7 +159,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 2.5rem;
   }
 
@@ -174,13 +175,12 @@
     transition: border-color 0.15s;
     font-family: inherit;
 
-    &:hover:not(:disabled) { border-color: var(--color-primary); }
-    &:disabled { opacity: 0.4; cursor: not-allowed; }
-  }
+    text-decoration: none;
+    min-width: 2.5rem;
+    text-align: center;
 
-  &__page-info {
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
+    &:hover { border-color: var(--color-primary); }
+    &--current { border-color: var(--color-primary); color: var(--color-primary); font-weight: 700; cursor: default; }
   }
 
   &__cta {
