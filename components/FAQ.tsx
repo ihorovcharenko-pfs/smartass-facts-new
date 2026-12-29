@@ -66,11 +66,11 @@ const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: 'Are the facts actually true?',
-        a: "The facts marked as Fact? Yes, 100% — and every one comes with a cited source. The statements marked as Fake are designed to be plausible but wrong. We invest a lot of care into the line between \"this sounds wild but it's true\" and \"this sounds true but it's wild nonsense\". Getting that balance right is basically our whole job.",
+        a: "Statements marked as Fact are meant to be true. Some facts and explanations might not be 100% factual: they are created for educational and entertainment purposes. The statements marked as Fake are designed to be plausible but wrong. We invest a lot of care into the line between \"this sounds wild but it's true\" and \"this sounds true but it's wild nonsense\". Getting that balance right is basically our whole job.",
       },
       {
         q: 'How are the facts verified?',
-        a: "Every fact goes through an editorial review before it enters the game. We check the primary source, verify the claim in context, and review the framing to make sure nothing is technically true but misleading. No fact ships without a traceable source. If we can't cite it clearly, it doesn't go in.",
+        a: "Facts go through an editorial review before they enter the game. Some facts and explanations might not be 100% factual: they are created for educational and entertainment purposes. If something matters to you, please check it with a primary source.",
       },
       {
         q: 'How many categories are there?',

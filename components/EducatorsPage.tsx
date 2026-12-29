@@ -90,7 +90,7 @@ export default function EducatorsPage() {
   useEffect(() => {
     document.title = 'For Educators — Free Classroom Resources | SmartAss Facts'
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
-    if (canonical) canonical.href = 'https://smartassfacts.com/for-educators/'
+    if (canonical) canonical.href = 'https://smartassfacts.com/educators/'
     document.documentElement.setAttribute('data-prerender-ready', 'true')
   }, [])
 

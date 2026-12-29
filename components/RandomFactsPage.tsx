@@ -55,7 +55,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Are the random facts on SmartAss Facts accurate?',
-    a: 'Yes. Every fact is independently researched and clearly labeled TRUE or FAKE. The SmartAss Facts team verifies facts before publishing — you\'ll always know whether you\'re reading verified science or a popular myth.',
+    a: 'Every fact is clearly labeled TRUE or FAKE. Some facts and explanations might not be 100% factual: they are created for educational and entertainment purposes.',
   },
   {
     q: 'Can I get a random fact from a specific category?',

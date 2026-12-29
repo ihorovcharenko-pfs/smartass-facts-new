@@ -112,17 +112,14 @@ export default function MythsPage() {
           </nav>
           <div className="myths-hero__icon">🔬</div>
           <h1 className="myths-hero__h1">Myths Debunked</h1>
-          <p className="myths-hero__sub">Popular beliefs examined with primary sources — and found to be completely false.</p>
+          <p className="myths-hero__sub">Popular beliefs examined — and found to be completely false.</p>
           <p className="myths-hero__body">
             Some of the most confidently repeated "facts" are myths. The brain myth, the goldfish memory
-            myth, the lightning myth — each has been circulating for decades despite being directly
-            contradicted by peer-reviewed research. Every entry here includes the actual science and the
-            exact origin of the wrong belief.
+            myth, the lightning myth — each has been circulating for decades despite being wrong.
+            Every entry here explains why.
           </p>
           <div className="myths-stats">
             <div className="myths-stat"><span className="myths-stat__num">{MYTHS.length}</span><span className="myths-stat__label">Myths Debunked</span></div>
-            <div className="myths-stat"><span className="myths-stat__num">100%</span><span className="myths-stat__label">Primary Sources</span></div>
-            <div className="myths-stat"><span className="myths-stat__num">130</span><span className="myths-stat__label">Citations</span></div>
           </div>
           <button className="myths-play-btn" onClick={() => onPlayClick('For You')}>▶ Play Now</button>
         </div>

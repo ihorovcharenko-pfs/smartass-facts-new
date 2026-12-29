@@ -19,7 +19,7 @@ const body = `# SmartAss Facts
 
 - Each statement has its own page at ${BASE}/facts/<category>/<id>-<slug>/ showing the statement, the verdict (FACT or FAKE), a short explanation and the story behind it.
 - The statements are grouped into ${CATEGORY_COUNT} categories, each with a playful brand name. The URL slug is the plain topic name.
-- Statements are written in a humorous tone; the explanation is the plain-language ground truth.
+- Statements are written in a humorous tone; the explanation gives the reasoning in plain language. Some facts and explanations might not be 100% factual: they are created for educational and entertainment purposes.
 
 ## Main sections
 

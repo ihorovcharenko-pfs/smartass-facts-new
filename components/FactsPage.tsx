@@ -157,7 +157,7 @@ export default function FactsPage() {
           <div className="facts-educators__text">
             <div className="facts-educators__icon">🏫</div>
             <h3>Free Classroom Resources</h3>
-            <p>Embeddable quiz widget, myth vs. fact worksheets, and discussion guides. All sourced to peer-reviewed research. No signup required.</p>
+            <p>Embeddable quiz widget, myth vs. fact worksheets, and discussion guides. No signup required.</p>
             <span className="facts-educators__tag">Free · No account needed →</span>
           </div>
         </a>
