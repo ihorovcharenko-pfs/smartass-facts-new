@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   title: 'SmartAss Facts — Fake or Fact Trivia Game',
   description: 'Can you tell fact from fiction? Pick a category and find out.',
   icons: { icon: '/favicon.png' },
+  metadataBase: new URL('https://smartassfacts.com'),
+  // Preview picture shown when a link is shared
+  openGraph: { type: 'website', siteName: 'SmartAss Facts', images: [{ url: '/og.png', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 }
 
 export default function RootLayout({

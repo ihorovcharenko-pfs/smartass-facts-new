@@ -5,9 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import Button from './comic/Button'
 import CategorySticker from './comic/CategorySticker'
 import ShareSheet from './comic/ShareSheet'
-import EmailCaptureForm from './EmailCaptureForm'
 import LeaderboardBanner from './LeaderboardBanner'
-import PushPrompt from './PushPrompt'
 import { useAuth } from '../context/AuthContext'
 import { submitGameResult } from '../services/clientService'
 import { incrementGamesPlayed } from '../utils/localStorage'
@@ -134,8 +132,6 @@ function ResultsDialog({ category, correctCount, wrongCount, totalCount, bestStr
           </div>
         )}
 
-        <PushPrompt />
-        {(isFirstGame || isDaily) && <EmailCaptureForm context={isDaily ? 'daily' : 'first-game'} />}
       </div>
 
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} category={category} score={correctCount} total={totalCount} mode={mode} />
