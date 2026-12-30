@@ -13,6 +13,7 @@ import { tierFor } from '../utils/tiers'
 import { track } from '../utils/analytics'
 import type { BeatInfo } from './GamePage'
 import '../styles/comic.scss'
+import PushPrompt from './PushPrompt'
 
 interface ResultsDialogProps {
   category: string
@@ -132,6 +133,7 @@ function ResultsDialog({ category, correctCount, wrongCount, totalCount, bestStr
           </div>
         )}
 
+        <PushPrompt />
       </div>
 
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} category={category} score={correctCount} total={totalCount} mode={mode} />
