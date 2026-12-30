@@ -20,3 +20,5 @@ pm2 delete smartass-web >/dev/null 2>&1 || true
 API_INTERNAL_URL=http://127.0.0.1:3000 CAMPAIGN_API_URL=http://127.0.0.1:3000 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
   pm2 start node_modules/next/dist/bin/next --name smartass-web --cwd /var/www/web --max-memory-restart 900M --interpreter /opt/node24/bin/node -- start -p 3002   # no -H: page rewrites fail with it; the firewall keeps 3002 private
 pm2 save'
+# Tell search engines what changed. A failure here never fails the publish.
+ssh -i "$KEY" $HOST 'sleep 8; python3 /var/www/web/deploy/indexnow.py' || echo "IndexNow not sent; the nightly run will retry"
