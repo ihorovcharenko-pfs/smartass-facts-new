@@ -14,6 +14,7 @@ import { track } from '../utils/analytics'
 import type { BeatInfo } from './GamePage'
 import '../styles/comic.scss'
 import PushPrompt from './PushPrompt'
+import EmailCaptureForm from './EmailCaptureForm'
 
 interface ResultsDialogProps {
   category: string
@@ -134,6 +135,7 @@ function ResultsDialog({ category, correctCount, wrongCount, totalCount, bestStr
         )}
 
         <PushPrompt />
+        {(isFirstGame || isDaily) && <EmailCaptureForm context={isDaily ? 'daily' : 'first-game'} />}
       </div>
 
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} category={category} score={correctCount} total={totalCount} mode={mode} />

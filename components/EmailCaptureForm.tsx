@@ -32,7 +32,7 @@ function EmailCaptureForm({ context = 'first-game' }: EmailCaptureFormProps) {
     return (
       <div className="email-capture email-capture--success">
         <span className="email-capture__check">✅</span>
-        <span>You're in! We'll remind you tomorrow.</span>
+        <span>Almost there! Check your inbox and confirm your reminder.</span>
       </div>
     )
   }
