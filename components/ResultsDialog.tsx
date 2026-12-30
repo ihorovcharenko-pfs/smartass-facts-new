@@ -13,7 +13,6 @@ import { tierFor } from '../utils/tiers'
 import { track } from '../utils/analytics'
 import type { BeatInfo } from './GamePage'
 import '../styles/comic.scss'
-import PushPrompt from './PushPrompt'
 import EmailCaptureForm from './EmailCaptureForm'
 
 interface ResultsDialogProps {
@@ -134,7 +133,6 @@ function ResultsDialog({ category, correctCount, wrongCount, totalCount, bestStr
           </div>
         )}
 
-        <PushPrompt />
         {(isFirstGame || isDaily) && <EmailCaptureForm context={isDaily ? 'daily' : 'first-game'} />}
       </div>
 

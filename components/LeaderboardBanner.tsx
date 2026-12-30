@@ -11,6 +11,8 @@ interface LeaderboardBannerProps {
   poolDate: string
 }
 
+const MIN_PLAYERS = 10
+
 function LeaderboardBanner({ score, total, poolDate }: LeaderboardBannerProps) {
   const [rank, setRank] = useState<DailyRankResponse | null>(null)
   const [loading, setLoading] = useState(true)
@@ -40,24 +42,23 @@ function LeaderboardBanner({ score, total, poolDate }: LeaderboardBannerProps) {
 
   if (!rank) return null
 
-  const pct = Math.round(100 - rank.rankPercentile)
-  const label = pct <= 10
-    ? '🏆 Top 10%!'
-    : pct <= 25
-    ? '🎯 Top 25%'
-    : pct <= 50
-    ? '👏 Top half'
-    : '💪 Keep going'
+  // A ranking means nothing with only a handful of players
+  const showRank = rank.totalPlayers >= MIN_PLAYERS
+  // rankPercentile counts players at or below this score, including this one, so add one place back
+  const pct = Math.min(100, Math.round(100 - rank.rankPercentile + 100 / rank.totalPlayers))
+  const emoji = pct <= 10 ? '🏆' : pct <= 25 ? '🎯' : pct <= 50 ? '👏' : '💪'
 
   return (
     <div className="lb-banner">
       <div className="lb-banner__score">
         You scored <strong>{score}/{total}</strong>
       </div>
-      <div className="lb-banner__rank">
-        {label} — top <strong>{pct}%</strong> of players today
-        <span className="lb-banner__total"> (out of {rank.totalPlayers.toLocaleString()})</span>
-      </div>
+      {showRank && (
+        <div className="lb-banner__rank">
+          {emoji} You're in the top <strong>{pct}%</strong> of players today
+          <span className="lb-banner__total"> (out of {rank.totalPlayers.toLocaleString()})</span>
+        </div>
+      )}
     </div>
   )
 }
